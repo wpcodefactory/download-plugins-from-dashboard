@@ -2,7 +2,7 @@
 /**
  * Download Plugins and Themes from Dashboard - Settings Class
  *
- * @version 2.1.0
+ * @version 2.1.2
  * @since   1.2.0
  *
  * @author WPFactory
@@ -127,7 +127,7 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 		/**
 		 * Get allowed settings HTML.
 		 *
-		 * @version 2.1.0
+		 * @version 2.1.2
 		 * @since   2.1.0
 		 */
 		public function get_allowed_settings_html() {
@@ -148,6 +148,11 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 						'placeholder' => true,
 						'maxlength'   => true,
 						'disabled'    => true,
+						'checked'     => true,
+					),
+
+					'label' => array(
+						'style' => true,
 					),
 
 					'select' => array(
@@ -175,7 +180,7 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 		/**
 		 * Save settings.
 		 *
-		 * @version 2.1.0
+		 * @version 2.1.2
 		 * @since   1.2.0
 		 */
 		public function save_settings() {
@@ -194,13 +199,18 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 					$field_id    = $this->id . '_' . $field['id'];
 					$field_value = null;
 					if ( isset( $_POST[ $this->id . '_save_settings' ] ) && isset( $_POST[ $field_id ] ) ) {
-						$field_value = sanitize_text_field( wp_unslash( $_POST[ $field_id ] ) );
+						$posted_value = wp_unslash( $_POST[ $field_id ] );
+						if ( is_array( $posted_value ) ) {
+							$field_value = array_map( 'sanitize_text_field', $posted_value );
+						} else {
+							$field_value = sanitize_text_field( $posted_value );
+						}
 					} elseif ( isset( $_POST[ $this->id . '_reset_settings' ] ) && isset( $field['default'] ) ) {
 						$field_value = $field['default'];
 					}
 					$prev_value = get_option( $field_id ); // Passed in the `alg_download_plugins_after_update_option` action.
 					if ( null !== $field_value ) {
-						update_option( $field_id, stripslashes( $field_value ) );
+						update_option( $field_id, is_array( $field_value ) ? $field_value : stripslashes( $field_value ) );
 					}
 					do_action(
 						'alg_download_plugins_after_update_option',
@@ -271,7 +281,7 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 		/**
 		 * Get fields HTML.
 		 *
-		 * @version 1.8.9
+		 * @version 2.1.2
 		 * @since   1.2.0
 		 */
 		public function get_fields_html() {
@@ -280,10 +290,19 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 				$field_id           = $this->id . '_' . $field['id'];
 				$field_html         = '';
 				$use_one_col        = false;
-				$default_text_style = empty( $field['custom_attributes']['style'] ) ? 'style="width:100%"' : '';
+				$default_field_class = '';
+				if ( in_array( $field['type'], array( 'text', 'textarea' ), true ) &&
+					empty( $field['custom_attributes']['class'] ) ) {
+					$default_field_class = ( 'textarea' === $field['type'] ? 'large-text' : 'regular-text' );
+				}
 				if ( 'title' != $field['type'] ) {
 					$field_title = '<label for="' . $field_id . '">' . $field['title'] . '</label>';
-					$field_value = ( false != get_option( $field_id, false ) ? esc_html( get_option( $field_id, false ) ) : $field['default'] );
+					$option_value = get_option( $field_id, false );
+					$field_value  = (
+						is_array( $option_value ) ?
+						$option_value :
+						( false != $option_value ? esc_html( $option_value ) : $field['default'] )
+					);
 					$custom_atts = $this->generate_custom_attributes_string( $field );
 					switch ( $field['type'] ) {
 						case 'select_yes_no':
@@ -299,15 +318,41 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 							}
 							$field_html = '<select name="' . $field_id . '" id="' . $field_id . '"' . $custom_atts . '>' . $options . '</select>';
 							break;
+						case 'multiselect':
+							$values     = get_option( $field_id, $field['default'] );
+							$values     = is_array( $values ) ? $values : array();
+							$field_html = '';
+							foreach ( $field['options'] as $id => $desc ) {
+								$field_html .= '<label style="display:block;margin-bottom:4px">' .
+									'<input type="checkbox" name="' . $field_id . '[]" value="' . esc_attr( $id ) . '"' .
+									checked( in_array( $id, $values, true ), true, false ) .
+									' ' . $custom_atts . '>' .
+									' ' . esc_html( $desc ) .
+								'</label>';
+							}
+							break;
 						case 'textarea':
-							$field_html = '<textarea name="' . $field_id . '" id="' . $field_id . '"' . $default_text_style . $custom_atts . '>' . $field_value . '</textarea>';
+							$field_html = '<textarea name="' . $field_id . '" id="' . $field_id . '"';
+							if ( $default_field_class ) {
+								$field_html .= ' class="' . esc_attr( $default_field_class ) . '"';
+							}
+							if ( $custom_atts ) {
+								$field_html .= ' ' . $custom_atts;
+							}
+							$field_html .= '>' . $field_value . '</textarea>';
 							break;
 						case 'tool':
 							$field_html = '';
 							break;
 						default:
-							$field_html = '<input type="' . $field['type'] . '" name="' . $field_id . '" id="' . $field_id . '" value="' . $field_value . '" ' . $default_text_style .
-								$custom_atts . '>';
+							$field_html = '<input type="' . $field['type'] . '" name="' . $field_id . '" id="' . $field_id . '" value="' . $field_value . '"';
+							if ( $default_field_class ) {
+								$field_html .= ' class="' . esc_attr( $default_field_class ) . '"';
+							}
+							if ( $custom_atts ) {
+								$field_html .= ' ' . $custom_atts;
+							}
+							$field_html .= '>';
 							break;
 					}
 				} else {
@@ -357,7 +402,7 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 		/**
 		 * Get settings.
 		 *
-		 * @version 2.1.0
+		 * @version 2.1.2
 		 * @since   1.2.0
 		 */
 		public function get_settings() {
@@ -431,7 +476,7 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 					'type'              => 'text',
 					'custom_attributes' => array(
 						'maxlength' => 1,
-						'style'     => 'width:54px',
+						'class'     => 'small-text',
 					),
 					'default'           => '.',
 				),
@@ -573,7 +618,7 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 					'default'           => '400',
 					'custom_attributes' => array(
 						apply_filters( 'alg_download_plugins_settings', 'disabled' ) => apply_filters( 'alg_download_plugins_settings', 'disabled' ),
-						'style' => 'width:189px;',
+						'class' => 'small-text',
 					),
 				),
 				array(
@@ -583,19 +628,19 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 					'default'           => __( 'Download ZIP', 'download-plugins-dashboard' ),
 					'custom_attributes' => array(
 						apply_filters( 'alg_download_plugins_settings', 'disabled' ) => apply_filters( 'alg_download_plugins_settings', 'disabled' ),
-						'style' => 'width:189px;',
+						'class' => 'regular-text',
 					),
 				),
 
-				// Periodical Downloads.
+				// Periodical Downloads - Plugins.
 				array(
-					'title' => __( 'Periodical Downloads', 'download-plugins-dashboard' ),
-					'id'    => 'periodical_downloads_title',
+					'title' => __( 'Periodical Downloads - Plugins', 'download-plugins-dashboard' ),
+					'id'    => 'periodical_plugins_downloads_title',
 					'type'  => 'title',
 					'desc'  => apply_filters( 'alg_download_plugins_settings', $this->get_available_in_pro_version_html() ),
 				),
 				array(
-					'title'             => __( 'Periodical plugins downloads', 'download-plugins-dashboard' ),
+					'title'             => __( 'Download frequency', 'download-plugins-dashboard' ),
 					'id'                => 'plugins_bulk_period',
 					'type'              => 'select',
 					'default'           => '',
@@ -623,16 +668,23 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 					'custom_attributes' => apply_filters( 'alg_download_plugins_settings', 'disabled' ),
 				),
 				array(
-					'title'             => __( 'Periodical themes downloads', 'download-plugins-dashboard' ),
-					'id'                => 'themes_bulk_period',
-					'type'              => 'select',
-					'default'           => '',
-					'options'           => $period_options,
-					'desc'              => apply_filters( 'alg_download_plugins_settings', '', 'themes_bulk_period' ),
+					'title'             => __( 'Status', 'download-plugins-dashboard' ),
+					'id'                => 'plugins_status',
+					'type'              => 'multiselect',
+					'default'           => array( 'active', 'inactive' ),
+					'options'           => array(
+						'active'   => __( 'Active plugins', 'download-plugins-dashboard' ),
+						'inactive' => __( 'Inactive (disabled) plugins', 'download-plugins-dashboard' ),
+					),
+					'desc'              => sprintf(
+						'<p class="description">%s</p>',
+						__( 'Selects which plugins will be included in periodical downloads.', 'download-plugins-dashboard' ) . ' ' .
+						__( 'By default, all plugins are downloaded.', 'download-plugins-dashboard' )
+					),
 					'custom_attributes' => apply_filters( 'alg_download_plugins_settings', 'disabled' ),
 				),
 				array(
-					'title'             => __( 'Plugins downloads path', 'download-plugins-dashboard' ),
+					'title'             => __( 'Downloads path', 'download-plugins-dashboard' ),
 					'desc'              => sprintf(
 						'<p class="description">%s</p>',
 						__( 'Path for periodical plugins downloads.', 'download-plugins-dashboard' )
@@ -643,18 +695,7 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 					'custom_attributes' => apply_filters( 'alg_download_plugins_settings', 'disabled' ),
 				),
 				array(
-					'title'             => __( 'Themes downloads path', 'download-plugins-dashboard' ),
-					'desc'              => sprintf(
-						'<p class="description">%s</p>',
-						__( 'Path for periodical themes downloads.', 'download-plugins-dashboard' )
-					),
-					'id'                => 'themes_bulk_dir',
-					'type'              => 'text',
-					'default'           => alg_download_plugins()->core->get_uploads_dir( 'themes-archive' ),
-					'custom_attributes' => apply_filters( 'alg_download_plugins_settings', 'disabled' ),
-				),
-				array(
-					'title'             => __( 'Append plugin date & time', 'download-plugins-dashboard' ),
+					'title'             => __( 'Append date & time', 'download-plugins-dashboard' ),
 					'desc'              => sprintf(
 						'<p class="description">%s</p>',
 						__( 'Appends download date & time to plugin ZIP filename.', 'download-plugins-dashboard' )
@@ -665,7 +706,119 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 					'custom_attributes' => apply_filters( 'alg_download_plugins_settings', 'disabled' ),
 				),
 				array(
-					'title'             => __( 'Append theme date & time', 'download-plugins-dashboard' ),
+					'title'             => __( 'Output file(s)', 'download-plugins-dashboard' ),
+					'id'                => 'plugins_output_files',
+					'type'              => 'select',
+					'default'           => 'each',
+					'options'           => array(
+						'each' => __( 'Each plugin\'s zip', 'download-plugins-dashboard' ),
+						'all'  => __( 'All plugins in single zip', 'download-plugins-dashboard' ),
+						'both' => __( 'Each plugin\'s zip + All plugins in single zip', 'download-plugins-dashboard' ),
+					),
+					'desc'              => '<p class="description">' .
+						sprintf(
+							/* Translators: %s: Option list. */
+							__( 'Possible options: %s.', 'download-plugins-dashboard' ),
+							implode(
+								'; ',
+								array(
+									__( 'Each plugin\'s zip', 'download-plugins-dashboard' ),
+									__( 'All plugins in single zip', 'download-plugins-dashboard' ),
+									__( 'Each plugin\'s zip + All plugins in single zip', 'download-plugins-dashboard' ),
+								)
+							)
+						) .
+					'</p>',
+					'custom_attributes' => apply_filters( 'alg_download_plugins_settings', 'disabled' ),
+				),
+				array(
+					'title'             => __( 'Single ZIP file name', 'download-plugins-dashboard' ),
+					'desc'              => sprintf(
+						'<p class="description">%s</p>',
+						__( 'Sets the name of the single ZIP file when all plugins are downloaded in a single archive.', 'download-plugins-dashboard' )
+					),
+					'id'                => 'plugins_single_zip_file_name',
+					'type'              => 'text',
+					'default'           => 'plugins',
+					'custom_attributes' => apply_filters( 'alg_download_plugins_settings', 'disabled' ),
+				),
+				array(
+					'title'             => __( 'Keep the last N archives', 'download-plugins-dashboard' ),
+					'id'                => 'plugins_keep_last_archives',
+					'type'              => 'number',
+					'default'           => '-1',
+					'desc'              => sprintf(
+						'<p class="description">%s %s</p>',
+						__( 'Keeps only the last N archives in the downloads path. Set to -1 to keep all archives.', 'download-plugins-dashboard' ),
+						sprintf(
+							/* Translators: %1$s: Option title; %2$s: Option value; %3$s: Option title. */
+							__( 'Only works when the %1$s option is set to %2$s and the %3$s option is enabled.', 'download-plugins-dashboard' ),
+							'<strong>Output file(s)</strong>',
+							'<code>All plugins in single zip</code>',
+							'<strong>Append date & time</strong>'
+						)
+					),
+					'custom_attributes' => apply_filters( 'alg_download_plugins_settings', 'disabled', 'plugins_keep_last_archives' ),
+				),
+
+				// Periodical Downloads - Themes.
+				array(
+					'title' => __( 'Periodical Downloads - Themes', 'download-plugins-dashboard' ),
+					'id'    => 'periodical_themes_downloads_title',
+					'type'  => 'title',
+					'desc'  => apply_filters( 'alg_download_plugins_settings', $this->get_available_in_pro_version_html() ),
+				),
+				array(
+					'title'             => __( 'Download frequency', 'download-plugins-dashboard' ),
+					'id'                => 'themes_bulk_period',
+					'type'              => 'select',
+					'default'           => '',
+					'options'           => $period_options,
+					'desc'              => apply_filters(
+						'alg_download_plugins_settings',
+						'<em>' .
+							sprintf(
+								/* Translators: %s: Option list. */
+								__( 'Possible options: %s.', 'download-plugins-dashboard' ),
+								implode(
+									'; ',
+									$period_options
+								)
+							) .
+						'</em>',
+						'themes_bulk_period'
+					),
+					'custom_attributes' => apply_filters( 'alg_download_plugins_settings', 'disabled' ),
+				),
+				array(
+					'title'             => __( 'Status', 'download-plugins-dashboard' ),
+					'id'                => 'themes_status',
+					'type'              => 'multiselect',
+					'default'           => array( 'active', 'inactive' ),
+					'options'           => array(
+						'active'   => __( 'Active themes', 'download-plugins-dashboard' ),
+						'inactive' => __( 'Inactive themes', 'download-plugins-dashboard' ),
+					),
+					'desc'              => sprintf(
+						'<p class="description">%s</p>',
+						__( 'Selects which themes will be included in periodical downloads.', 'download-plugins-dashboard' ) . ' ' .
+						__( 'By default, all themes are downloaded.', 'download-plugins-dashboard' )
+					),
+					'custom_attributes' => apply_filters( 'alg_download_plugins_settings', 'disabled' ),
+				),
+				array(
+					'title'             => __( 'Downloads path', 'download-plugins-dashboard' ),
+					'desc'              => sprintf(
+						'<p class="description">%s</p>',
+						__( 'Path for periodical themes downloads.', 'download-plugins-dashboard' )
+					),
+					'id'                => 'themes_bulk_dir',
+					'type'              => 'text',
+					'default'           => alg_download_plugins()->core->get_uploads_dir( 'themes-archive' ),
+					'custom_attributes' => apply_filters( 'alg_download_plugins_settings', 'disabled' ),
+				),
+				array(
+					'title'             => __( 'Append date & time', 'download-plugins-dashboard' ),
 					'desc'              => sprintf(
 						'<p class="description">%s</p>',
 						__( 'Appends download date & time to theme ZIP filename.', 'download-plugins-dashboard' )
@@ -676,36 +829,7 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 					'custom_attributes' => apply_filters( 'alg_download_plugins_settings', 'disabled' ),
 				),
 				array(
-					'title'             => __( 'Plugins output file(s)', 'download-plugins-dashboard' ),
-					'id'                => 'plugins_output_files',
-					'type'              => 'select',
-					'default'           => 'each',
-					'options'           => array(
-						'each' => __( 'Each plugin\'s zip', 'download-plugins-dashboard' ),
-						'all'  => __( 'All plugins in single zip', 'download-plugins-dashboard' ),
-						'both' => __( 'Each plugin\'s zip + All plugins in single zip', 'download-plugins-dashboard' ),
-					),
-					'desc'              => apply_filters(
-						'alg_download_plugins_settings',
-						'<em>' .
-							sprintf(
-								/* Translators: %s: Option list. */
-								__( 'Possible options: %s.', 'download-plugins-dashboard' ),
-								implode(
-									'; ',
-									array(
-										__( 'Each plugin\'s or theme\'s zip', 'download-plugins-dashboard' ),
-										__( 'All plugins or themes in single zip', 'download-plugins-dashboard' ),
-										__( 'Each plugin\'s or theme\'s zip + All plugins or themes in single zip', 'download-plugins-dashboard' ),
-									)
-								)
-							) .
-						'</em>'
-					),
-					'custom_attributes' => apply_filters( 'alg_download_plugins_settings', 'disabled' ),
-				),
-				array(
-					'title'             => __( 'Themes output file(s)', 'download-plugins-dashboard' ),
+					'title'             => __( 'Output file(s)', 'download-plugins-dashboard' ),
 					'id'                => 'themes_output_files',
 					'type'              => 'select',
 					'default'           => 'each',
@@ -714,21 +838,50 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 						'all'  => __( 'All themes in single zip', 'download-plugins-dashboard' ),
 						'both' => __( 'Each theme\'s zip + All themes in single zip', 'download-plugins-dashboard' ),
 					),
+					'desc'              => '<p class="description">' .
+						sprintf(
+							/* Translators: %s: Option list. */
+							__( 'Possible options: %s.', 'download-plugins-dashboard' ),
+							implode(
+								'; ',
+								array(
+									__( 'Each theme\'s zip', 'download-plugins-dashboard' ),
+									__( 'All themes in single zip', 'download-plugins-dashboard' ),
+									__( 'Each theme\'s zip + All themes in single zip', 'download-plugins-dashboard' ),
+								)
+							)
+						) .
+					'</p>',
 					'custom_attributes' => apply_filters( 'alg_download_plugins_settings', 'disabled' ),
 				),
 				array(
-					'title'             => __( 'Plugins single ZIP file name', 'download-plugins-dashboard' ),
-					'id'                => 'plugins_single_zip_file_name',
-					'type'              => 'text',
-					'default'           => 'plugins',
-					'custom_attributes' => apply_filters( 'alg_download_plugins_settings', 'disabled' ),
-				),
-				array(
-					'title'             => __( 'Themes single ZIP file name', 'download-plugins-dashboard' ),
+					'title'             => __( 'Single ZIP file name', 'download-plugins-dashboard' ),
+					'desc'              => sprintf(
+						'<p class="description">%s</p>',
+						__( 'Sets the name of the single ZIP file when all themes are downloaded in a single archive.', 'download-plugins-dashboard' )
+					),
 					'id'                => 'themes_single_zip_file_name',
 					'type'              => 'text',
 					'default'           => 'themes',
 					'custom_attributes' => apply_filters( 'alg_download_plugins_settings', 'disabled' ),
+				),
+				array(
+					'title'             => __( 'Keep the last N archives', 'download-plugins-dashboard' ),
+					'id'                => 'themes_keep_last_archives',
+					'type'              => 'number',
+					'default'           => '-1',
+					'desc'              => sprintf(
+						'<p class="description">%s %s</p>',
+						__( 'Keeps only the last N archives in the downloads path. Set to -1 to keep all archives.', 'download-plugins-dashboard' ),
+						sprintf(
+							/* Translators: %1$s: Option title; %2$s: Option value; %3$s: Option title. */
+							__( 'Only works when the %1$s option is set to %2$s and the %3$s option is enabled.', 'download-plugins-dashboard' ),
+							'<strong>Output file(s)</strong>',
+							'<code>All themes in single zip</code>',
+							'<strong>Append date & time</strong>'
+						)
+					),
+					'custom_attributes' => apply_filters( 'alg_download_plugins_settings', 'disabled', 'themes_keep_last_archives' ),
 				),
 			);
 		}

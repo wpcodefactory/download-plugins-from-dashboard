@@ -3,7 +3,7 @@ Contributors: wpcodefactory, omardabbas, karzin, anbinder, kousikmukherjeeli
 Tags: download, download plugin, download theme, download plugin zip, download theme zip
 Requires at least: 4.5
 Tested up to: 7.1
-Stable tag: 2.1.1
+Stable tag: 2.1.2
 Requires PHP: 5.0.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -145,6 +145,15 @@ Once activated, access the plugin's settings by navigating to “WPFactory” an
 3. Settings.
 
 == Changelog ==
+
+= 2.1.2 - 03/12/2026 =
+* Dev - Renamed "Periodical Downloads" option titles and added missing option descriptions.
+* Dev - Settings text inputs now use WordPress standard width classes.
+* Dev - Upgraded wpfactory/wpfactory-cross-selling (v1.1.7 => v1.2.3).
+* Dev - Added "Plugins status" option to periodical downloads (active / inactive plugins).
+* Dev - Split "Periodical Downloads" settings section into "Plugins" and "Themes" sections.
+* Dev - Added "Keep the last N archives" option to periodical plugins and themes downloads.
+* Dev - Added "Themes status" option to periodical downloads (active / inactive themes).
 
 = 2.1.1 - 20/11/2026 =
 * Dev - Upgraded wpfactory/wpfactory-admin-menu (v1.1.1 => v1.1.4).
