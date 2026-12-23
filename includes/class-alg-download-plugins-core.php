@@ -48,6 +48,10 @@ if ( ! class_exists( 'Alg_Download_Plugins_Core' ) ) :
 			add_filter( 'plugin_action_links', array( $this, 'add_plugin_download_action_links' ), PHP_INT_MAX, 2 );
 			add_action( 'admin_enqueue_scripts', array( $this, 'add_theme_download_links' ) );
 
+			// Links in the network admin (multisite).
+			add_filter( 'network_admin_plugin_action_links', array( $this, 'add_plugin_download_action_links' ), PHP_INT_MAX, 2 );
+			add_filter( 'theme_action_links', array( $this, 'add_network_theme_download_action_link' ), PHP_INT_MAX, 2 );
+
 			// Download plugin/theme.
 			add_action( 'admin_init', array( $this, 'download_plugin' ) );
 			add_action( 'admin_init', array( $this, 'download_theme' ) );
@@ -61,7 +65,7 @@ if ( ! class_exists( 'Alg_Download_Plugins_Core' ) ) :
 
 			// Bulk Action (Pro version message).
 			add_filter( 'bulk_actions-plugins', array( $this, 'bulk_action' ) );
-			add_filter( 'handle_bulk_actions-plugins', array( $this, 'bulk_action_download_plugins' ), 10, 1 );
+			add_filter( 'handle_bulk_actions-plugins', array( $this, 'bulk_action_download_plugins' ), 10, 2 );
 			add_action( 'admin_notices', array( $this, 'bulk_action_notices' ) );
 		}
 
@@ -118,6 +122,47 @@ if ( ! class_exists( 'Alg_Download_Plugins_Core' ) ) :
 		}
 
 		/**
+		 * Add the download link on the network admin "Themes" screen.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param array    $actions Existing action links.
+		 * @param WP_Theme $theme   Theme.
+		 */
+		public function add_network_theme_download_action_link( $actions, $theme ) {
+			if ( ! is_network_admin() || ! is_a( $theme, 'WP_Theme' ) ) {
+				return $actions;
+			}
+			$link = add_query_arg(
+				array(
+					'alg_download_theme' => rawurlencode( $theme->get_stylesheet() ),
+					'alg_nonce'          => wp_create_nonce( 'alg_download_item' ),
+				),
+				network_admin_url( 'themes.php' )
+			);
+
+			$actions['alg_download_theme'] = '<a class="alg_download_theme" href="' . esc_url( $link ) . '">' .
+				esc_html__( 'Download ZIP', 'download-plugins-dashboard' ) .
+			'</a>';
+			return $actions;
+		}
+
+		/**
+		 * Show an admin notice on the current screen.
+		 *
+		 * WordPress uses another action for the notices in the network admin.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param callable $callback Notice callback.
+		 */
+		public function add_notice( $callback ) {
+			add_action( ( is_network_admin() ? 'network_admin_notices' : 'admin_notices' ), $callback );
+		}
+
+		/**
 		 * Show action links on the plugin screen.
 		 *
 		 * @version 2.1.0
@@ -143,7 +188,7 @@ if ( ! class_exists( 'Alg_Download_Plugins_Core' ) ) :
 						'alg_download_plugin' => $plugin_file[0] . $extra_params,
 						'alg_nonce'           => wp_create_nonce( 'alg_download_item' ),
 					),
-					admin_url( 'plugins.php' )
+					( is_network_admin() ? network_admin_url( 'plugins.php' ) : admin_url( 'plugins.php' ) )
 				);
 				$actions      = array_merge(
 					$actions,
@@ -234,13 +279,8 @@ if ( ! class_exists( 'Alg_Download_Plugins_Core' ) ) :
 					'zip_file_path' => $zip_file_path,
 					'exclude_path'  => $exclude_path,
 				);
-				$files                = $this->get_files( $plugin_or_theme_path );
-				if ( $this->create_zip( $args, $files ) ) {
-					$this->send_file( $zip_file_name, $zip_file_path );
-				} else {
-					add_action( 'admin_notices', array( $this, 'create_zip_error_message' ) );
-					return false;
-				}
+				$files                = $this->get_all_files( $plugin_or_theme_path );
+				return $this->create_and_send_zip( $zip_file_name, $args, $files );
 			}
 		}
 
@@ -279,13 +319,8 @@ if ( ! class_exists( 'Alg_Download_Plugins_Core' ) ) :
 					'zip_file_path' => $zip_file_path,
 					'exclude_path'  => $exclude_path,
 				);
-				$files                = $this->get_files( $plugin_or_theme_path );
-				if ( $this->create_zip( $args, $files ) ) {
-					$this->send_file( $zip_file_name, $zip_file_path );
-				} else {
-					add_action( 'admin_notices', array( $this, 'create_zip_error_message' ) );
-					return false;
-				}
+				$files                = $this->get_all_files( $plugin_or_theme_path );
+				return $this->create_and_send_zip( $zip_file_name, $args, $files );
 			}
 		}
 
@@ -450,7 +485,7 @@ if ( ! class_exists( 'Alg_Download_Plugins_Core' ) ) :
 				$this->system_requirements_check = ( class_exists( 'RecursiveIteratorIterator' ) && function_exists( 'gzopen' ) );
 			}
 			if ( ! $this->system_requirements_check ) {
-				add_action( 'admin_notices', array( $this, 'system_requirements_error_message' ) );
+				$this->add_notice( array( $this, 'system_requirements_error_message' ) );
 			}
 			return $this->system_requirements_check;
 		}
@@ -539,18 +574,60 @@ if ( ! class_exists( 'Alg_Download_Plugins_Core' ) ) :
 				'exclude_path'  => $exclude_path,
 			);
 			$files                = ( $is_dir ? $this->get_files( $plugin_or_theme_path ) : array( $plugin_or_theme_path ) );
-			if ( $this->create_zip( $args, $files ) ) {
-				$this->send_file( $zip_file_name, $zip_file_path );
-			} else {
-				add_action( 'admin_notices', array( $this, 'create_zip_error_message' ) );
-				return false;
+			return $this->create_and_send_zip( $zip_file_name, $args, $files );
+		}
+
+		/**
+		 * Create ZIP and send it to the browser.
+		 *
+		 * An older ZIP with the same name may be impossible to replace (for example, it belongs to another system user).
+		 * It must never be sent instead of the new one, so the new ZIP gets its own name then, and is deleted afterwards.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param string $zip_file_name The name of the ZIP file, as sent to the browser.
+		 * @param array  $args          The arguments for creating the ZIP file.
+		 * @param array  $files         The files to include in the ZIP file.
+		 *
+		 * @return bool `false` on error; on success the script ends here.
+		 */
+		public function create_and_send_zip( $zip_file_name, $args, $files ) {
+			if ( ! $this->delete_old_zip( $args['zip_file_path'] ) ) {
+				$args['zip_file_path'] = dirname( $args['zip_file_path'] ) . '/' . strtolower( wp_generate_password( 20, false ) ) . '.zip';
+				register_shutdown_function( array( $this, 'delete_old_zip' ), $args['zip_file_path'] );
 			}
+			if ( $this->create_zip( $args, $files ) ) {
+				$this->send_file( $zip_file_name, $args['zip_file_path'] );
+			}
+			$this->add_notice( array( $this, 'create_zip_error_message' ) );
+			return false;
+		}
+
+		/**
+		 * Delete the ZIP left from an earlier download.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param string $zip_file_path The path to the ZIP file.
+		 *
+		 * @return bool Whether the path is free.
+		 */
+		public function delete_old_zip( $zip_file_path ) {
+			clearstatcache();
+			if ( ! file_exists( $zip_file_path ) && ! is_link( $zip_file_path ) ) {
+				return true;
+			}
+			return @unlink( $zip_file_path ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.unlink_unlink -- The result is checked by the callers.
 		}
 
 		/**
 		 * Get files.
 		 *
-		 * @version 1.8.6
+		 * The paths are not resolved: with symbolic links, resolved paths are outside the plugin's directory, and the names in the ZIP would be wrong.
+		 *
+		 * @version 3.0.0
 		 * @since   1.3.0
 		 *
 		 * @param string $plugin_or_theme_path The path to the plugin or theme.
@@ -559,19 +636,84 @@ if ( ! class_exists( 'Alg_Download_Plugins_Core' ) ) :
 			if ( ! file_exists( $plugin_or_theme_path ) ) {
 				return array();
 			}
-			$files       = new RecursiveIteratorIterator(
-				new RecursiveDirectoryIterator( $plugin_or_theme_path ),
-				RecursiveIteratorIterator::LEAVES_ONLY
-			);
+			if ( ! is_dir( $plugin_or_theme_path ) ) {
+				return array( str_replace( '\\', '/', $plugin_or_theme_path ) );
+			}
 			$files_paths = array();
-			foreach ( $files as $name => $file ) {
-				if ( ! $file->isDir() ) {
-					$file_path     = str_replace( '\\', '/', $file->getRealPath() );
-					$files_paths[] = $file_path;
+			try {
+				$files = new RecursiveIteratorIterator(
+					new RecursiveDirectoryIterator( $plugin_or_theme_path ),
+					RecursiveIteratorIterator::LEAVES_ONLY
+				);
+				foreach ( $files as $name => $file ) {
+					if ( $file->isFile() ) {
+						$files_paths[] = str_replace( '\\', '/', $file->getPathname() );
+					}
 				}
+			} catch ( Exception $e ) {
+				// A directory can not be read: better no ZIP than an incomplete one.
+				$this->last_error = esc_html( $e->getMessage() );
+				return array();
 			}
 
 			return $files_paths;
+		}
+
+		/**
+		 * Get files of all plugins or all themes.
+		 *
+		 * Same as `get_files()`, plus the plugins (themes) that are symbolic links to a directory elsewhere.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param string $dir The plugins or themes directory.
+		 */
+		public function get_all_files( $dir ) {
+			$files = $this->get_files( $dir );
+			if ( empty( $files ) ) {
+				return $files;
+			}
+			foreach ( (array) scandir( $dir ) as $name ) {
+				$path = $dir . '/' . $name;
+				if ( '.' === $name || '..' === $name || ! $this->is_linked_dir( $path ) ) {
+					continue;
+				}
+				$linked = $this->get_files( $path );
+				if ( empty( $linked ) && ! empty( $this->last_error ) ) {
+					return array();
+				}
+				$files = array_merge( $files, $linked );
+			}
+			return array_values( array_unique( $files ) );
+		}
+
+		/**
+		 * Is it a link to a directory (symbolic link, or a junction on Windows)?
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param string $path Path.
+		 */
+		public function is_linked_dir( $path ) {
+			if ( ! is_dir( $path ) ) {
+				return false;
+			}
+			return is_link( $path ) || realpath( $path ) !== realpath( dirname( $path ) ) . DIRECTORY_SEPARATOR . basename( $path );
+		}
+
+		/**
+		 * Get the name of a file inside the ZIP.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param string $file_path    The path to the file.
+		 * @param string $exclude_path The part of the path that is not included.
+		 */
+		public function get_name_in_zip( $file_path, $exclude_path ) {
+			return ltrim( substr( $file_path, strlen( rtrim( $exclude_path, '/\\' ) ) ), '/\\' );
 		}
 
 		/**
@@ -587,8 +729,13 @@ if ( ! class_exists( 'Alg_Download_Plugins_Core' ) ) :
 			if ( empty( $files ) ) {
 				return false;
 			}
-			if ( file_exists( $args['zip_file_path'] ) ) {
-				unlink( $args['zip_file_path'] ); // phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink
+			if ( ! $this->delete_old_zip( $args['zip_file_path'] ) ) {
+				$this->last_error = sprintf(
+					/* Translators: %s: File path. */
+					__( 'The old ZIP file can not be replaced: %s', 'download-plugins-dashboard' ),
+					'<code>' . esc_html( $args['zip_file_path'] ) . '</code>'
+				);
+				return false;
 			}
 			$zip_library = get_option(
 				'alg_download_plugins_dashboard_zip_library',
@@ -611,7 +758,6 @@ if ( ! class_exists( 'Alg_Download_Plugins_Core' ) ) :
 		 * @param array $args  The arguments for creating the ZIP file.
 		 * @param array $files The files to include in the ZIP file.
 		 *
-		 * @todo (dev) check `new ZipArchive`, `$zip->addFile`, `$zip->close` for errors
 		 */
 		public function create_zip_ziparchive( $args, $files ) {
 			$zip    = new ZipArchive();
@@ -625,11 +771,36 @@ if ( ! class_exists( 'Alg_Download_Plugins_Core' ) ) :
 				);
 				return false;
 			}
-			$exclude_from_relative_path = strlen( $args['exclude_path'] ) + 1;
+			$not_added = '';
 			foreach ( $files as $file_path ) {
-				$zip->addFile( $file_path, substr( $file_path, $exclude_from_relative_path ) );
+				if ( ! is_readable( $file_path ) || ! $zip->addFile( $file_path, $this->get_name_in_zip( $file_path, $args['exclude_path'] ) ) ) {
+					$not_added = $file_path;
+					break;
+				}
 			}
-			$zip->close();
+			if ( '' !== $not_added ) {
+				$zip->unchangeAll();
+				@$zip->close(); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Nothing to write.
+				$this->delete_old_zip( $args['zip_file_path'] );
+				$this->last_error = sprintf(
+					/* Translators: %s: File path. */
+					__( 'This file can not be read: %s', 'download-plugins-dashboard' ),
+					'<code>' . esc_html( $not_added ) . '</code>'
+				);
+				return false;
+			}
+			// The file is written here. On error the partial file must not be used.
+			$closed = @$zip->close(); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- The result is checked below.
+			clearstatcache();
+			if ( ! $closed || ! file_exists( $args['zip_file_path'] ) ) {
+				$this->last_error = sprintf(
+					/* Translators: %s: File path. */
+					__( 'The ZIP file can not be saved to %s. Please check the free disk space, and that the directory is writable.', 'download-plugins-dashboard' ),
+					'<code>' . esc_html( $args['zip_file_path'] ) . '</code>'
+				);
+				$this->delete_old_zip( $args['zip_file_path'] );
+				return false;
+			}
 			return true;
 		}
 
@@ -649,8 +820,9 @@ if ( ! class_exists( 'Alg_Download_Plugins_Core' ) ) :
 		public function create_zip_pclzip( $args, $files ) {
 			require_once ABSPATH . 'wp-admin/includes/class-pclzip.php';
 			$zip = new PclZip( $args['zip_file_path'] );
-			if ( 0 == $zip->create( $files, PCLZIP_OPT_REMOVE_PATH, $args['exclude_path'] ) ) {
-				$this->last_error = sprintf( '%s %s.', '<code>PclZip</code>', $zip->errorInfo( true ) );
+			if ( 0 == $zip->create( $files, PCLZIP_OPT_REMOVE_PATH, rtrim( $args['exclude_path'], '/\\' ) ) ) {
+				$this->last_error = sprintf( '%s %s.', '<code>PclZip</code>', esc_html( $zip->errorInfo( true ) ) );
+				$this->delete_old_zip( $args['zip_file_path'] );
 				return false;
 			}
 			return true;
@@ -668,6 +840,13 @@ if ( ! class_exists( 'Alg_Download_Plugins_Core' ) ) :
 		 * @param string $zip_file_path The path to the ZIP file.
 		 */
 		public function send_file( $zip_file_name, $zip_file_path ) {
+			// Anything printed before (e.g., an empty line from another plugin) would damage the ZIP.
+			while ( ob_get_level() > 0 && @ob_end_clean() ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, Generic.CodeAnalysis.EmptyStatement.DetectedWhile -- Some buffers can not be removed.
+				continue;
+			}
+			if ( ini_get( 'zlib.output_compression' ) ) {
+				@ini_set( 'zlib.output_compression', 'Off' ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.PHP.IniSet.Risky, Squiz.PHP.DiscouragedFunctions.Discouraged -- A compressed response would not match the file size.
+			}
 			header( 'Content-Type: application/octet-stream' );
 			header( 'Content-Disposition: attachment; filename=' . urlencode( $zip_file_name ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.urlencode_urlencode
 			header( 'Content-Description: File Transfer' );
@@ -715,8 +894,16 @@ if ( ! class_exists( 'Alg_Download_Plugins_Core' ) ) :
 		 * @since   1.9.1
 		 *
 		 * @param string $redirect_url The redirect URL.
+		 * @param string $action       The action being performed.
 		 */
-		public function bulk_action_download_plugins( $redirect_url ) {
+		public function bulk_action_download_plugins( $redirect_url, $action = 'download_zip_selected' ) {
+			if ( 'download_zip_selected' !== $action ) {
+				// Another plugin's action. Our notice from an earlier action must not be repeated.
+				return remove_query_arg( 'alg_download_plugin_bulk_action', $redirect_url );
+			}
+			if ( ! empty( alg_download_plugins()->pro ) ) {
+				return $redirect_url;
+			}
 			$redirect_url = add_query_arg(
 				array(
 					'alg_download_plugin_bulk_action' => 'pro-version-message',

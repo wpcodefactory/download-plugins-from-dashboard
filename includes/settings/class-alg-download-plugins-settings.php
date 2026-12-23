@@ -210,7 +210,7 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 					}
 					$prev_value = get_option( $field_id ); // Passed in the `alg_download_plugins_after_update_option` action.
 					if ( null !== $field_value ) {
-						update_option( $field_id, is_array( $field_value ) ? $field_value : stripslashes( $field_value ) );
+						update_option( $field_id, $field_value );
 					}
 					do_action(
 						'alg_download_plugins_after_update_option',
@@ -416,7 +416,7 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 				'four_weeks' => __( 'Download every 4 weeks', 'download-plugins-dashboard' ),
 			);
 
-			return array(
+			$settings = array(
 				// Directory.
 				array(
 					'title' => __( 'Directory', 'download-plugins-dashboard' ),
@@ -884,6 +884,8 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 					'custom_attributes' => apply_filters( 'alg_download_plugins_settings', 'disabled', 'themes_keep_last_archives' ),
 				),
 			);
+
+			return apply_filters( 'alg_download_plugins_settings_fields', $settings );
 		}
 
 		/**
