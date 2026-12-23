@@ -632,6 +632,32 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 					),
 				),
 
+				// Download With Settings.
+				array(
+					'title' => __( 'Download With Settings', 'download-plugins-dashboard' ),
+					'id'    => 'with_settings_title',
+					'type'  => 'title',
+					'desc'  => apply_filters( 'alg_download_plugins_settings', $this->get_available_in_pro_version_html() ) .
+						'<p style="font-weight:400">' .
+							__( 'Download a plugin together with its settings. Upload the ZIP on another site as usual, activate the plugin, and it is already set up. The other site does not need this plugin.', 'download-plugins-dashboard' ) .
+						'</p><p style="font-weight:400">' .
+							__( 'This is not 100% guaranteed to work with every plugin: some keep settings in their own database tables or in posts, which are not included. You see the list of settings before the download.', 'download-plugins-dashboard' ) .
+						'</p>',
+				),
+				array(
+					'title'             => __( 'Show link', 'download-plugins-dashboard' ),
+					'desc'              => sprintf(
+						'<p class="description">%s</p>',
+						__( 'Adds the "Download with settings" link to each plugin on the "Plugins" page.', 'download-plugins-dashboard' )
+					),
+					'id'                => 'with_settings_link',
+					'type'              => 'select_yes_no',
+					'default'           => 'yes',
+					'custom_attributes' => array(
+						apply_filters( 'alg_download_plugins_settings', 'disabled' ) => apply_filters( 'alg_download_plugins_settings', 'disabled' ),
+					),
+				),
+
 				// Periodical Downloads - Plugins.
 				array(
 					'title' => __( 'Periodical Downloads - Plugins', 'download-plugins-dashboard' ),
