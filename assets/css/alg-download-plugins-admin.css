@@ -1,0 +1,244 @@
+/**
+ * Download Plugins and Themes from Dashboard - Admin CSS
+ *
+ * Loaded on the plugin's own pages only.
+ *
+ * @version 3.0.0
+ * @since   3.0.0
+ *
+ * @author WPFactory
+ */
+
+.alg-dpd {
+	--alg-dpd-accent: var(--wp-admin-theme-color, #2271b1);
+	--alg-dpd-line: #e0e0e0;
+	max-width: 1000px;
+}
+
+.alg-dpd > h1 {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 12px;
+}
+
+.alg-dpd > h1 img {
+	border-radius: 8px;
+}
+
+/* Cards. */
+.alg-dpd-card {
+	margin: 0 0 20px;
+	border: 1px solid var(--alg-dpd-line);
+	border-radius: 8px;
+	background: #fff;
+}
+
+.alg-dpd-card__head {
+	padding: 16px 24px;
+	border-bottom: 1px solid var(--alg-dpd-line);
+}
+
+.alg-dpd-card__head h2 {
+	margin: 0;
+	font-size: 15px;
+	line-height: 1.4;
+}
+
+.alg-dpd-card__head p {
+	max-width: 760px;
+	margin: 6px 0 0;
+	color: #50575e;
+}
+
+.alg-dpd-card .form-table {
+	margin: 0;
+}
+
+.alg-dpd-card .form-table th {
+	width: 220px;
+	padding: 18px 16px 18px 24px;
+	font-weight: 500;
+}
+
+.alg-dpd-card .form-table td {
+	padding: 14px 24px 14px 0;
+}
+
+.alg-dpd-card .form-table tr + tr > * {
+	border-top: 1px solid #f0f0f0;
+}
+
+.alg-dpd-card .form-table p.description {
+	margin: 6px 0 0;
+	font-size: 13px;
+}
+
+/* The list of possible options, next to a field that is only in Pro. */
+.alg-dpd-card select:disabled ~ em {
+	display: block;
+	margin-top: 6px;
+	color: #646970;
+}
+
+/* Fields. */
+.alg-dpd .regular-text {
+	width: 100%;
+	max-width: 460px;
+}
+
+.alg-dpd input[type="color"] {
+	box-sizing: border-box;
+	width: 40px !important;
+	height: 32px !important;
+	padding: 3px;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	background: #fff;
+	cursor: pointer;
+}
+
+.alg-dpd input[type="color"]:disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+
+/* Yes or no. It is a normal checkbox. */
+.alg-dpd input[type="checkbox"].alg-dpd-switch {
+	position: relative;
+	box-sizing: border-box;
+	width: 36px;
+	min-width: 36px;
+	height: 20px;
+	margin: 4px 0;
+	border: 1px solid #757575;
+	border-radius: 10px;
+	background: #fff;
+	box-shadow: none;
+	transition: background-color 0.15s, border-color 0.15s;
+}
+
+.alg-dpd input[type="checkbox"].alg-dpd-switch::before {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	float: none;
+	width: 12px;
+	height: 12px;
+	margin: 0;
+	border-radius: 50%;
+	background: #757575;
+	transition: transform 0.15s;
+}
+
+.alg-dpd input[type="checkbox"].alg-dpd-switch:checked {
+	border-color: var(--alg-dpd-accent);
+	background: var(--alg-dpd-accent);
+}
+
+.alg-dpd input[type="checkbox"].alg-dpd-switch:checked::before {
+	background: #fff;
+	transform: translateX(16px);
+}
+
+.rtl .alg-dpd input[type="checkbox"].alg-dpd-switch::before {
+	right: 3px;
+	left: auto;
+}
+
+.rtl .alg-dpd input[type="checkbox"].alg-dpd-switch:checked::before {
+	transform: translateX(-16px);
+}
+
+.alg-dpd input[type="checkbox"].alg-dpd-switch:focus-visible {
+	outline: 2px solid var(--alg-dpd-accent);
+	outline-offset: 2px;
+}
+
+.alg-dpd input[type="checkbox"].alg-dpd-switch:disabled {
+	opacity: 0.45;
+}
+
+/* Buttons that stay in view. */
+.alg-dpd .alg-dpd-actions {
+	position: sticky;
+	z-index: 10;
+	bottom: 0;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 12px 0;
+	background: #f0f0f1;
+	box-shadow: 0 -1px 0 var(--alg-dpd-line);
+}
+
+.alg-dpd .alg-dpd-actions .button {
+	margin: 0;
+}
+
+/* Lists. */
+.alg-dpd-card > summary {
+	padding: 14px 24px;
+	font-size: 15px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.alg-dpd-card > .description {
+	margin: 0;
+	padding: 0 24px 14px;
+}
+
+.alg-dpd form > .description + .alg-dpd-card {
+	margin-top: 20px;
+}
+
+.alg-dpd-card > .widefat {
+	border-width: 1px 0 0;
+	border-color: var(--alg-dpd-line);
+	border-radius: 0 0 8px 8px;
+	box-shadow: none;
+}
+
+.alg-dpd-card > .widefat td {
+	padding: 10px 24px;
+}
+
+.alg-dpd-table {
+	overflow: hidden;
+	border-color: var(--alg-dpd-line);
+	border-collapse: separate;
+	border-radius: 8px;
+	box-shadow: none;
+}
+
+.alg-dpd-table td {
+	vertical-align: middle;
+}
+
+@media screen and (max-width: 782px) {
+
+	.alg-dpd-card__head {
+		padding: 14px 16px;
+	}
+
+	.alg-dpd-card .form-table th {
+		width: auto;
+		padding: 14px 16px 4px;
+	}
+
+	.alg-dpd-card .form-table td {
+		padding: 4px 16px 14px;
+	}
+
+	.alg-dpd-card .form-table tr > td {
+		border-top: 0 !important;
+	}
+
+	.alg-dpd-table thead {
+		display: none;
+	}
+}

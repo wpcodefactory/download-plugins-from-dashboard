@@ -38,6 +38,25 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 			$this->id = 'alg_download_plugins_dashboard';
 			add_action( 'admin_menu', array( $this, 'add_plugin_menu' ), 90 );
 			add_action( 'admin_init', array( $this, 'save_settings' ) );
+			add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_style' ) );
+		}
+
+		/**
+		 * Enqueue the style of the plugin's own pages.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 */
+		public function enqueue_style() {
+			$page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			if ( in_array( $page, apply_filters( 'alg_download_plugins_style_pages', array( 'download-plugins-dashboard' ) ), true ) ) {
+				wp_enqueue_style(
+					'alg-download-plugins-admin',
+					alg_download_plugins()->plugin_url() . '/assets/css/alg-download-plugins-admin.css',
+					array(),
+					ALG_DOWNLOAD_PLUGINS_VERSION
+				);
+			}
 		}
 
 		/**
@@ -86,7 +105,7 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 		 */
 		public function output_plugin_menu() {
 			?>
-			<div class="wrap">
+			<div class="wrap alg-dpd">
 				<h1>
 					<?php echo wp_kses_post( $this->get_plugin_icon() ); ?>
 					<?php esc_html_e( 'Download Plugins and Themes in ZIP from Dashboard', 'download-plugins-dashboard' ); ?>
@@ -98,7 +117,7 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 						$this->get_allowed_settings_html()
 					);
 					?>
-					<p class="submit">
+					<p class="submit alg-dpd-actions">
 						<input
 							class="button-primary"
 							type="submit"
@@ -151,7 +170,8 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 						'checked'     => true,
 					),
 
-					'label' => array(
+					'label'  => array(
+						'for'   => true,
 						'style' => true,
 					),
 
@@ -287,16 +307,16 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 		public function get_fields_html() {
 			$table_data = array();
 			foreach ( $this->get_settings() as $field ) {
-				$field_id           = $this->id . '_' . $field['id'];
-				$field_html         = '';
-				$use_one_col        = false;
+				$field_id            = $this->id . '_' . $field['id'];
+				$field_html          = '';
+				$use_one_col         = false;
 				$default_field_class = '';
 				if ( in_array( $field['type'], array( 'text', 'textarea' ), true ) &&
 					empty( $field['custom_attributes']['class'] ) ) {
 					$default_field_class = ( 'textarea' === $field['type'] ? 'large-text' : 'regular-text' );
 				}
 				if ( 'title' != $field['type'] ) {
-					$field_title = '<label for="' . $field_id . '">' . $field['title'] . '</label>';
+					$field_title  = ( in_array( $field['type'], array( 'tool', 'multiselect' ), true ) ? $field['title'] : '<label for="' . $field_id . '">' . $field['title'] . '</label>' );
 					$option_value = get_option( $field_id, false );
 					$field_value  = (
 						is_array( $option_value ) ?
@@ -306,10 +326,10 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 					$custom_atts = $this->generate_custom_attributes_string( $field );
 					switch ( $field['type'] ) {
 						case 'select_yes_no':
-							$field_html = '<select name="' . $field_id . '" id="' . $field_id . '"' . $custom_atts . '>' .
-								'<option value="yes" ' . selected( $field_value, 'yes', false ) . '>' . __( 'Yes', 'download-plugins-dashboard' ) . '</option>' .
-								'<option value="no" ' . selected( $field_value, 'no', false ) . '>' . __( 'No', 'download-plugins-dashboard' ) . '</option>' .
-							'</select>';
+							// The hidden field is sent when the switch is off. Any value but "no" counts as "Yes", as in the drop-down list it replaced.
+							$is_disabled = ( false !== strpos( $custom_atts, 'disabled' ) );
+							$field_html  = '<input type="hidden" name="' . $field_id . '" value="no"' . disabled( $is_disabled, true, false ) . '>' .
+								'<input type="checkbox" class="alg-dpd-switch" name="' . $field_id . '" id="' . $field_id . '" value="yes"' . checked( 'no' !== $field_value, true, false ) . ' ' . $custom_atts . '>';
 							break;
 						case 'select':
 							$options = '';
@@ -370,13 +390,33 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 				);
 			}
 
-			return $this->get_table_html(
-				$table_data,
-				array(
-					'table_heading_type' => 'vertical',
-					'table_class'        => 'form-table',
-				)
-			);
+			// One card for each section.
+			$cards = array();
+			foreach ( $table_data as $row ) {
+				if ( $row['one_col'] || ! $cards ) {
+					$cards[] = array(
+						'head' => ( $row['one_col'] ? $row['title'] . $row['value'] : '' ),
+						'rows' => array(),
+					);
+				}
+				if ( ! $row['one_col'] ) {
+					$cards[ count( $cards ) - 1 ]['rows'][] = $row;
+				}
+			}
+			$html = '';
+			foreach ( $cards as $card ) {
+				$html .= '<div class="alg-dpd-card">' .
+					( $card['head'] ? '<div class="alg-dpd-card__head">' . $card['head'] . '</div>' : '' ) .
+					$this->get_table_html(
+						$card['rows'],
+						array(
+							'table_heading_type' => 'vertical',
+							'table_class'        => 'form-table',
+						)
+					) .
+				'</div>';
+			}
+			return $html;
 		}
 
 		/**
