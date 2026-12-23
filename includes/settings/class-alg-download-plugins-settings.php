@@ -110,6 +110,9 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 					<?php echo wp_kses_post( $this->get_plugin_icon() ); ?>
 					<?php esc_html_e( 'Download Plugins and Themes in ZIP from Dashboard', 'download-plugins-dashboard' ); ?>
 				</h1>
+				<?php $pro_box = apply_filters( 'alg_download_plugins_settings', $this->get_pro_box_html() ); ?>
+				<div class="alg-dpd-layout<?php echo ( $pro_box ? ' has-pro-box' : '' ); ?>">
+				<?php echo wp_kses_post( $pro_box ); ?>
 				<form action="" method="post">
 					<?php
 					echo wp_kses(
@@ -139,6 +142,7 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 						?>
 					</p>
 				</form>
+				</div>
 			</div>
 			<?php
 		}
@@ -383,7 +387,11 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 					$field_html .= ' ' . $field['desc'];
 				}
 
+				// Fields that are switched off are only in Pro.
+				$is_locked = ( 'title' !== $field['type'] && false !== strpos( $this->generate_custom_attributes_string( $field ), 'disabled' ) );
+
 				$table_data[] = array(
+					'locked'  => $is_locked,
 					'title'   => $field_title,
 					'value'   => $field_html,
 					'one_col' => $use_one_col,
@@ -405,7 +413,16 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 			}
 			$html = '';
 			foreach ( $cards as $card ) {
-				$html .= '<div class="alg-dpd-card">' .
+				$locked    = count( array_filter( wp_list_pluck( $card['rows'], 'locked' ) ) );
+				$is_locked = ( $locked && count( $card['rows'] ) === $locked );
+				if ( $is_locked ) {
+					$card['head'] = str_replace( '</h2>', $this->get_pro_badge_html() . '</h2>', $card['head'] );
+				} elseif ( $locked ) {
+					foreach ( $card['rows'] as $i => $row ) {
+						$card['rows'][ $i ]['title'] .= ( $row['locked'] ? $this->get_pro_badge_html() : '' );
+					}
+				}
+				$html .= '<div class="alg-dpd-card' . ( $is_locked ? ' is-pro' : '' ) . '">' .
 					( $card['head'] ? '<div class="alg-dpd-card__head">' . $card['head'] . '</div>' : '' ) .
 					$this->get_table_html(
 						$card['rows'],
@@ -420,6 +437,54 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 		}
 
 		/**
+		 * Get the URL of the Pro version.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @return string
+		 */
+		public function get_pro_url() {
+			return 'https://wpfactory.com/item/download-plugins-and-themes-from-dashboard-wordpress-plugin/';
+		}
+
+		/**
+		 * Get "Pro" badge HTML.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @return string
+		 */
+		public function get_pro_badge_html() {
+			return ' <a class="alg-dpd-pro-badge" target="_blank" href="' . esc_url( $this->get_pro_url() ) . '">' . __( 'Pro', 'download-plugins-dashboard' ) . '</a>';
+		}
+
+		/**
+		 * Get "What you get with Pro" box HTML.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @return string
+		 */
+		public function get_pro_box_html() {
+			$features = array(
+				__( 'Undo a bad update: the old version is saved before each update, and you can put it back', 'download-plugins-dashboard' ),
+				__( 'Download a plugin together with its settings', 'download-plugins-dashboard' ),
+				__( 'Scheduled backups of all plugins and themes', 'download-plugins-dashboard' ),
+				__( 'Download selected plugins at once', 'download-plugins-dashboard' ),
+				__( 'Find plugin files that were edited by hand', 'download-plugins-dashboard' ),
+				__( 'WP-CLI commands', 'download-plugins-dashboard' ),
+			);
+			return '<div class="alg-dpd-card alg-dpd-pro-box">' .
+				'<h2>' . __( 'Do more with Pro', 'download-plugins-dashboard' ) . '</h2>' .
+				'<ul><li>' . implode( '</li><li>', $features ) . '</li></ul>' .
+				'<a class="button button-primary" target="_blank" href="' . esc_url( $this->get_pro_url() ) . '">' . __( 'Get the Pro version', 'download-plugins-dashboard' ) . '</a>' .
+			'</div>';
+		}
+
+		/**
 		 * Get "available in Pro version" HTML.
 		 *
 		 * @version 2.1.0
@@ -428,15 +493,9 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 		 * @return string
 		 */
 		public function get_available_in_pro_version_html() {
-			return '<p><span style="margin-right:3px">&#x1F3C6;</span>' .
-				sprintf(
-					/* Translators: %s: Link. */
-					__( 'Unlock the unavailable options with the %s.', 'download-plugins-dashboard' ),
-					'<a target="_blank" href="https://wpfactory.com/item/download-plugins-and-themes-from-dashboard-wordpress-plugin/">' .
-						__( 'Pro version', 'download-plugins-dashboard' ) .
-					'</a>'
-				) .
-			'</p>';
+			return '<a class="button alg-dpd-pro-button" target="_blank" href="' . esc_url( $this->get_pro_url() ) . '">' .
+				__( 'Unlock with Pro', 'download-plugins-dashboard' ) .
+			'</a>';
 		}
 
 		/**
@@ -582,7 +641,6 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 					'title' => __( 'Advanced Settings', 'download-plugins-dashboard' ),
 					'id'    => 'advanced_settings_title',
 					'type'  => 'title',
-					'desc'  => apply_filters( 'alg_download_plugins_settings', $this->get_available_in_pro_version_html() ),
 				),
 				array(
 					'title'   => __( 'ZIP library', 'download-plugins-dashboard' ),

@@ -81,6 +81,113 @@
 	color: #646970;
 }
 
+/* Options that are only in Pro. */
+.alg-dpd .alg-dpd-pro-badge {
+	display: inline-block;
+	margin-inline-start: 6px;
+	padding: 0 8px;
+	border-radius: 10px;
+	background: var(--alg-dpd-accent);
+	color: #fff;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 18px;
+	text-decoration: none;
+	vertical-align: 1px;
+}
+
+.alg-dpd-card.is-pro {
+	border-color: var(--alg-dpd-accent);
+}
+
+.alg-dpd-card.is-pro .alg-dpd-card__head {
+	border-radius: 7px 7px 0 0;
+	background: #f0f6fc;
+	background: color-mix(in srgb, var(--alg-dpd-accent) 7%, #fff);
+}
+
+.alg-dpd-card__head:has(.alg-dpd-pro-button) {
+	position: relative;
+	padding-inline-end: 190px;
+}
+
+.alg-dpd-card__head .alg-dpd-pro-button {
+	position: absolute;
+	top: 10px;
+	inset-inline-end: 24px;
+	min-height: 32px;
+	line-height: 30px;
+}
+
+/* A box next to the settings. */
+.alg-dpd:has(.has-pro-box) {
+	max-width: 1320px;
+}
+
+.alg-dpd-layout.has-pro-box {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 280px;
+	gap: 20px;
+	align-items: start;
+}
+
+.alg-dpd-layout.has-pro-box > form {
+	grid-row: 1;
+	grid-column: 1;
+	min-width: 0;
+}
+
+.alg-dpd-pro-box {
+	position: sticky;
+	top: 52px;
+	grid-row: 1;
+	grid-column: 2;
+	padding: 20px 24px 24px;
+	border-top: 4px solid var(--alg-dpd-accent);
+}
+
+.alg-dpd-pro-box h2 {
+	margin: 0 0 12px;
+	font-size: 16px;
+}
+
+.alg-dpd-pro-box ul {
+	margin: 0 0 16px;
+}
+
+.alg-dpd-pro-box li {
+	position: relative;
+	margin: 0 0 10px;
+	padding-inline-start: 24px;
+	line-height: 1.45;
+}
+
+.alg-dpd-pro-box li::before {
+	content: "\f147";
+	position: absolute;
+	top: 0;
+	inset-inline-start: 0;
+	color: var(--alg-dpd-accent);
+	font: 20px/1 dashicons;
+}
+
+@media screen and (max-width: 1200px) {
+
+	.alg-dpd-layout.has-pro-box {
+		display: block;
+	}
+
+	.alg-dpd-pro-box {
+		position: static;
+	}
+
+	.alg-dpd-pro-box ul {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		column-gap: 24px;
+	}
+}
+
 /* Fields. */
 .alg-dpd .regular-text {
 	width: 100%;
@@ -236,6 +343,19 @@
 
 	.alg-dpd-card .form-table tr > td {
 		border-top: 0 !important;
+	}
+
+	.alg-dpd-card__head:has(.alg-dpd-pro-button) {
+		padding-inline-end: 16px;
+	}
+
+	.alg-dpd-card__head .alg-dpd-pro-button {
+		position: static;
+		margin-top: 10px;
+	}
+
+	.alg-dpd-pro-box ul {
+		display: block;
 	}
 
 	.alg-dpd-table thead {
