@@ -60,6 +60,15 @@ if ( ! class_exists( 'Alg_Download_Plugins' ) ) {
 }
 
 /**
+ * Site check after a version is restored. It must start before the other plugins are loaded.
+ *
+ * @version 3.0.0
+ */
+if ( defined( 'WP_SANDBOX_SCRAPING' ) && 'download-plugins-from-dashboard-pro.php' === basename( __FILE__ ) ) {
+	require_once plugin_dir_path( __FILE__ ) . 'includes/pro/restore-check.php';
+}
+
+/**
  * Load main plugin class.
  *
  * @version 2.1.0
