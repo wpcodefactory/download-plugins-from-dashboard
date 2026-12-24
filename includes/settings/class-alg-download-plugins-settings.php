@@ -85,16 +85,41 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 		 * @since   2.1.0
 		 */
 		public function get_plugin_icon() {
-			$plugin_icon = new WPFactory\WPFactory_Admin_Menu\Plugin_Icon();
-			$plugin_icon->set_args(
-				array(
-					'get_url_method'    => 'wporg_plugins_api',
-					'wporg_plugin_slug' => 'download-plugins-dashboard',
-					'style'             => 'vertical-align:middle;',
-					'height'            => 50,
-				)
-			);
-			return $plugin_icon->get_plugin_icon_img_html();
+			return '<img src="' . esc_url( alg_download_plugins()->plugin_url() . '/assets/images/icon.svg' ) . '" alt="" width="40" height="40">';
+		}
+
+		/**
+		 * Output the bar at the top of the plugin's pages: logo, name, version and links.
+		 *
+		 * @version 3.0.0
+		 * @since   3.0.0
+		 *
+		 * @param bool $is_title Is the plugin name the title of the page?
+		 */
+		public function output_header( $is_title = false ) {
+			$name = __( 'Download Plugins and Themes in ZIP from Dashboard', 'download-plugins-dashboard' );
+			?>
+			<div class="alg-dpd-header">
+				<?php echo wp_kses_post( $this->get_plugin_icon() ); ?>
+				<div class="alg-dpd-header__name">
+					<?php if ( $is_title ) : ?>
+						<h1><?php echo esc_html( $name ); ?></h1>
+					<?php else : ?>
+						<a href="<?php echo esc_url( admin_url( 'admin.php?page=download-plugins-dashboard' ) ); ?>"><?php echo esc_html( $name ); ?></a>
+					<?php endif; ?>
+					<span>
+						<?php
+						/* Translators: %s: Version number. */
+						echo esc_html( sprintf( __( 'Version %s', 'download-plugins-dashboard' ), ALG_DOWNLOAD_PLUGINS_VERSION ) );
+						?>
+					</span>
+				</div>
+				<div class="alg-dpd-header__links">
+					<a href="https://wpfactory.com/docs/download-plugins-and-themes/" target="_blank"><?php esc_html_e( 'Documentation', 'download-plugins-dashboard' ); ?></a>
+					<a href="https://wpfactory.com/support/item/download-plugins-and-themes-from-dashboard-wordpress-plugin/" target="_blank"><?php esc_html_e( 'Support', 'download-plugins-dashboard' ); ?></a>
+				</div>
+			</div>
+			<?php
 		}
 
 		/**
@@ -104,12 +129,10 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 		 * @since   1.2.0
 		 */
 		public function output_plugin_menu() {
+			$this->output_header( true );
 			?>
 			<div class="wrap alg-dpd">
-				<h1>
-					<?php echo wp_kses_post( $this->get_plugin_icon() ); ?>
-					<?php esc_html_e( 'Download Plugins and Themes in ZIP from Dashboard', 'download-plugins-dashboard' ); ?>
-				</h1>
+				<hr class="wp-header-end">
 				<?php $pro_box = apply_filters( 'alg_download_plugins_settings', $this->get_pro_box_html() ); ?>
 				<div class="alg-dpd-layout<?php echo ( $pro_box ? ' has-pro-box' : '' ); ?>">
 				<?php echo wp_kses_post( $pro_box ); ?>
