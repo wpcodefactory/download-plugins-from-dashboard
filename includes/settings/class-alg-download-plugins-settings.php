@@ -116,7 +116,7 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 				</div>
 				<div class="alg-dpd-header__links">
 					<a href="https://wpfactory.com/docs/download-plugins-and-themes/" target="_blank"><?php esc_html_e( 'Documentation', 'download-plugins-dashboard' ); ?></a>
-					<a href="https://wpfactory.com/support/item/download-plugins-and-themes-from-dashboard-wordpress-plugin/" target="_blank"><?php esc_html_e( 'Support', 'download-plugins-dashboard' ); ?></a>
+					<a href="https://wpfactory.com/contact-us/" target="_blank"><?php esc_html_e( 'Support', 'download-plugins-dashboard' ); ?></a>
 				</div>
 			</div>
 			<?php
