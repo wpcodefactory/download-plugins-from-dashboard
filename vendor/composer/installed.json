@@ -53,17 +53,17 @@
         },
         {
             "name": "wpfactory/wpfactory-cross-selling",
-            "version": "v1.2.3",
-            "version_normalized": "1.2.3.0",
+            "version": "v1.2.4",
+            "version_normalized": "1.2.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/wpcodefactory/wpfactory-cross-selling.git",
-                "reference": "b36614afd61e0c77e2c5b58e5161c0daac680bea"
+                "reference": "6c27a649bc5ceb2f56f973f30ada86914e519bf7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wpcodefactory/wpfactory-cross-selling/zipball/b36614afd61e0c77e2c5b58e5161c0daac680bea",
-                "reference": "b36614afd61e0c77e2c5b58e5161c0daac680bea",
+                "url": "https://api.github.com/repos/wpcodefactory/wpfactory-cross-selling/zipball/6c27a649bc5ceb2f56f973f30ada86914e519bf7",
+                "reference": "6c27a649bc5ceb2f56f973f30ada86914e519bf7",
                 "shasum": ""
             },
             "require": {
@@ -73,7 +73,7 @@
                 "composer/composer": "^2.10.3",
                 "wp-cli/wp-cli-bundle": "*"
             },
-            "time": "2026-11-26T07:07:38+00:00",
+            "time": "2026-12-11T21:55:34+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -104,7 +104,7 @@
                 ]
             },
             "support": {
-                "source": "https://github.com/wpcodefactory/wpfactory-cross-selling/tree/v1.2.3",
+                "source": "https://github.com/wpcodefactory/wpfactory-cross-selling/tree/v1.2.4",
                 "issues": "https://github.com/wpcodefactory/wpfactory-cross-selling/issues"
             },
             "install-path": "../wpfactory/wpfactory-cross-selling"

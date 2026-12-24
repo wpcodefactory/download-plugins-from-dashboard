@@ -2,88 +2,113 @@
 # This file is distributed under the GNU General Public License v3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: download-plugins-dashboard 2.1.2\n"
+"Project-Id-Version: Download Plugins and Themes in ZIP from Dashboard 3.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/download-plugins-dashboard\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-04T00:21:53+01:00\n"
+"POT-Creation-Date: 2026-12-24T11:40:56+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.11.0\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: download-plugins-dashboard\n"
 
 #. Plugin Name of the plugin
-msgid "Download Plugins and Themes in ZIP from Dashboard Pro"
+#: download-plugins-from-dashboard.php
+#: includes/settings/class-alg-download-plugins-settings.php:100
+msgid "Download Plugins and Themes in ZIP from Dashboard"
 msgstr ""
 
 #. Plugin URI of the plugin
+#: download-plugins-from-dashboard.php
 msgid "https://wpfactory.com/item/download-plugins-and-themes-from-dashboard-wordpress-plugin/"
 msgstr ""
 
 #. Description of the plugin
+#: download-plugins-from-dashboard.php
 msgid "Download installed plugins and themes ZIP files directly from your admin dashboard without using FTP."
 msgstr ""
 
 #. Author of the plugin
+#: download-plugins-from-dashboard.php
 msgid "WPFactory"
 msgstr ""
 
 #. Author URI of the plugin
+#: download-plugins-from-dashboard.php
 msgid "https://wpfactory.com"
 msgstr ""
 
-#: includes/class-alg-download-plugins-core.php:110
-#: includes/class-alg-download-plugins-core.php:133
-#: includes/class-alg-download-plugins-core.php:706
-#: includes/pro/class-alg-download-plugins-pro.php:115
-#: includes/settings/class-alg-download-plugins-settings.php:628
+#: includes/class-alg-download-plugins-core.php:114
+#: includes/class-alg-download-plugins-core.php:146
+#: includes/class-alg-download-plugins-core.php:178
+#: includes/class-alg-download-plugins-core.php:885
+#: includes/settings/class-alg-download-plugins-settings.php:749
 msgid "Download ZIP"
 msgstr ""
 
-#: includes/class-alg-download-plugins-core.php:226
 #: includes/class-alg-download-plugins-core.php:271
-#: includes/pro/class-alg-download-plugins-crons-pro.php:311
-#: includes/pro/class-alg-download-plugins-crons-pro.php:395
+#: includes/class-alg-download-plugins-core.php:311
 msgid "Link expired."
 msgstr ""
 
 #. Translators: %1$s: Plugin name, %2$s: Requirement name.
-#: includes/class-alg-download-plugins-core.php:467
+#: includes/class-alg-download-plugins-core.php:502
+#, php-format
 msgid "To use %1$s plugin, %2$s must be available on your server."
 msgstr ""
 
-#: includes/class-alg-download-plugins-core.php:469
-#: includes/settings/class-alg-download-plugins-settings.php:53
+#: includes/class-alg-download-plugins-core.php:504
+#: includes/settings/class-alg-download-plugins-settings.php:72
 msgid "Download Plugins and Themes from Dashboard"
 msgstr ""
 
 #. Translators: %s: Error message.
-#: includes/class-alg-download-plugins-core.php:503
+#: includes/class-alg-download-plugins-core.php:538
+#, php-format
 msgid "Error: %s"
 msgstr ""
 
-#: includes/class-alg-download-plugins-core.php:506
+#: includes/class-alg-download-plugins-core.php:541
 msgid "Something went wrong..."
 msgstr ""
 
+#. Translators: %s: File path.
+#: includes/class-alg-download-plugins-core.php:735
+#, php-format
+msgid "The old ZIP file can not be replaced: %s"
+msgstr ""
+
 #. Translators: %1$s: "ZipArchive", %2$s: Error code.
-#: includes/class-alg-download-plugins-core.php:622
+#: includes/class-alg-download-plugins-core.php:768
+#, php-format
 msgid "%1$s can not open a new zip archive (error code %2$s)."
 msgstr ""
 
-#: includes/class-alg-download-plugins-core.php:693
+#. Translators: %s: File path.
+#: includes/class-alg-download-plugins-core.php:787
+#, php-format
+msgid "This file can not be read: %s"
+msgstr ""
+
+#. Translators: %s: File path.
+#: includes/class-alg-download-plugins-core.php:798
+#, php-format
+msgid "The ZIP file can not be saved to %s. Please check the free disk space, and that the directory is writable."
+msgstr ""
+
+#: includes/class-alg-download-plugins-core.php:872
 msgid "Unexpected error"
 msgstr ""
 
 #. Translators: %s: Plugin link.
-#: includes/class-alg-download-plugins-core.php:757
+#: includes/class-alg-download-plugins-core.php:944
+#, php-format
 msgid "To use the Bulk Download ZIP, you will need the %s."
 msgstr ""
 
-#: includes/class-alg-download-plugins-core.php:759
-#: includes/settings/class-alg-download-plugins-settings.php:396
+#: includes/class-alg-download-plugins-core.php:946
 msgid "Pro version"
 msgstr ""
 
@@ -95,384 +120,412 @@ msgstr ""
 msgid "Go Pro"
 msgstr ""
 
-#. Translators: %s: Path.
-#: includes/pro/class-alg-download-plugins-crons-pro.php:76
-msgid "Plugins successfully downloaded to %s."
-msgstr ""
-
-#. Translators: %s: Path.
-#: includes/pro/class-alg-download-plugins-crons-pro.php:92
-msgid "Themes successfully downloaded to %s."
-msgstr ""
-
-#: includes/pro/class-alg-download-plugins-crons-pro.php:121
-#: includes/pro/class-alg-download-plugins-crons-pro.php:157
-msgid "Run now"
-msgstr ""
-
-#. Translators: %s: Time difference in a human-readable format.
-#: includes/pro/class-alg-download-plugins-crons-pro.php:129
-#: includes/pro/class-alg-download-plugins-crons-pro.php:165
-msgid "Scheduled in %s"
-msgstr ""
-
-#: includes/pro/class-alg-download-plugins-crons-pro.php:485
-msgid "Every 4 Weeks"
-msgstr ""
-
-#: includes/pro/class-alg-download-plugins-crons-pro.php:489
-msgid "Once Weekly"
-msgstr ""
-
-#: includes/pro/class-alg-download-plugins-crons-pro.php:493
-msgid "Once a Minute"
-msgstr ""
-
-#: includes/settings/class-alg-download-plugins-settings.php:54
+#: includes/settings/class-alg-download-plugins-settings.php:73
 msgid "Download plugins and Themes"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:92
-msgid "Download Plugins and Themes in ZIP from Dashboard"
+#. Translators: %s: Version number.
+#: includes/settings/class-alg-download-plugins-settings.php:113
+#, php-format
+msgid "Version %s"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:106
+#: includes/settings/class-alg-download-plugins-settings.php:118
+msgid "Documentation"
+msgstr ""
+
+#: includes/settings/class-alg-download-plugins-settings.php:119
+msgid "Support"
+msgstr ""
+
+#: includes/settings/class-alg-download-plugins-settings.php:151
 msgid "Save settings"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:112
+#: includes/settings/class-alg-download-plugins-settings.php:157
 msgid "Reset settings"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:113
+#: includes/settings/class-alg-download-plugins-settings.php:158
 msgid "Are you sure?"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:235
+#: includes/settings/class-alg-download-plugins-settings.php:282
 msgid "Something went wrong!"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:249
+#: includes/settings/class-alg-download-plugins-settings.php:296
 msgid "Settings saved."
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:310
-msgid "Yes"
+#: includes/settings/class-alg-download-plugins-settings.php:483
+msgid "Pro"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:311
-msgid "No"
+#: includes/settings/class-alg-download-plugins-settings.php:496
+msgid "Undo a bad update: the old version is saved before each update, and you can put it back"
 msgstr ""
 
-#. Translators: %s: Link.
-#: includes/settings/class-alg-download-plugins-settings.php:394
-msgid "Unlock the unavailable options with the %s."
+#: includes/settings/class-alg-download-plugins-settings.php:497
+msgid "Download a plugin together with its settings"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:410
+#: includes/settings/class-alg-download-plugins-settings.php:498
+msgid "Scheduled backups of all plugins and themes"
+msgstr ""
+
+#: includes/settings/class-alg-download-plugins-settings.php:499
+msgid "Download selected plugins at once"
+msgstr ""
+
+#: includes/settings/class-alg-download-plugins-settings.php:500
+msgid "Find plugin files that were edited by hand"
+msgstr ""
+
+#: includes/settings/class-alg-download-plugins-settings.php:501
+msgid "WP-CLI commands"
+msgstr ""
+
+#: includes/settings/class-alg-download-plugins-settings.php:504
+msgid "Do more with Pro"
+msgstr ""
+
+#: includes/settings/class-alg-download-plugins-settings.php:506
+msgid "Get the Pro version"
+msgstr ""
+
+#: includes/settings/class-alg-download-plugins-settings.php:520
+msgid "Unlock with Pro"
+msgstr ""
+
+#: includes/settings/class-alg-download-plugins-settings.php:532
 msgid "Do not download"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:411
+#: includes/settings/class-alg-download-plugins-settings.php:533
 msgid "Download once a minute"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:412
+#: includes/settings/class-alg-download-plugins-settings.php:534
 msgid "Download once hourly"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:413
+#: includes/settings/class-alg-download-plugins-settings.php:535
 msgid "Download twice daily"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:414
+#: includes/settings/class-alg-download-plugins-settings.php:536
 msgid "Download once daily"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:415
+#: includes/settings/class-alg-download-plugins-settings.php:537
 msgid "Download once weekly"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:416
+#: includes/settings/class-alg-download-plugins-settings.php:538
 msgid "Download every 4 weeks"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:422
+#: includes/settings/class-alg-download-plugins-settings.php:544
 msgid "Directory"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:427
+#: includes/settings/class-alg-download-plugins-settings.php:549
 msgid "Add plugin directory"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:430
+#: includes/settings/class-alg-download-plugins-settings.php:552
 msgid "Adds main plugin directory to ZIP."
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:437
+#: includes/settings/class-alg-download-plugins-settings.php:559
 msgid "Add theme directory"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:440
+#: includes/settings/class-alg-download-plugins-settings.php:562
 msgid "Adds main theme directory to ZIP."
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:449
+#: includes/settings/class-alg-download-plugins-settings.php:571
 msgid "Version"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:454
+#: includes/settings/class-alg-download-plugins-settings.php:576
 msgid "Append plugin version"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:457
+#: includes/settings/class-alg-download-plugins-settings.php:579
 msgid "Appends plugin version number to ZIP filename."
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:464
+#: includes/settings/class-alg-download-plugins-settings.php:586
 msgid "Append theme version"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:467
+#: includes/settings/class-alg-download-plugins-settings.php:589
 msgid "Appends theme version number to ZIP filename."
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:474
+#: includes/settings/class-alg-download-plugins-settings.php:596
 msgid "Version separator character"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:486
+#: includes/settings/class-alg-download-plugins-settings.php:608
 msgid "Tools"
 msgstr ""
 
 #. Translators: %1$s: URL, %2$s: Memory limit, %3$s: Memory limit.
-#: includes/settings/class-alg-download-plugins-settings.php:492
+#: includes/settings/class-alg-download-plugins-settings.php:614
+#, php-format
 msgid "Please note that if you have large number of plugins or themes, you may need to <a href=\"%1$s\" target=\"_blank\">increase your WP memory limits</a> to use \"Download all\" tools. Your current memory limits are: %2$s (standard) and %3$s (admin)."
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:500
+#: includes/settings/class-alg-download-plugins-settings.php:622
 msgid "Plugins"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:513
-#: includes/settings/class-alg-download-plugins-settings.php:535
+#: includes/settings/class-alg-download-plugins-settings.php:635
+#: includes/settings/class-alg-download-plugins-settings.php:657
 msgid "Download all"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:516
+#: includes/settings/class-alg-download-plugins-settings.php:638
 msgid "Please note that this won't include \"Must-Use\" and \"Drop-in\" plugins."
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:517
-#: includes/settings/class-alg-download-plugins-settings.php:665
+#: includes/settings/class-alg-download-plugins-settings.php:639
+#: includes/settings/class-alg-download-plugins-settings.php:812
 msgid "However, you can download them from \"Plugins\" page directly."
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:522
+#: includes/settings/class-alg-download-plugins-settings.php:644
 msgid "Themes"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:542
+#: includes/settings/class-alg-download-plugins-settings.php:664
 msgid "Advanced Settings"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:548
+#: includes/settings/class-alg-download-plugins-settings.php:669
 msgid "ZIP library"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:550
+#: includes/settings/class-alg-download-plugins-settings.php:671
 msgid "Sets which ZIP library should be used."
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:551
+#: includes/settings/class-alg-download-plugins-settings.php:672
 msgid "Leave the default value if not sure."
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:562
+#: includes/settings/class-alg-download-plugins-settings.php:683
 msgid "Temporary directory"
 msgstr ""
 
 #. Translators: %s: Path.
-#: includes/settings/class-alg-download-plugins-settings.php:566
+#: includes/settings/class-alg-download-plugins-settings.php:687
+#, php-format
 msgid "Leave blank to use the default system temporary directory: %s."
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:575
+#: includes/settings/class-alg-download-plugins-settings.php:696
 msgid "Auto-delete ZIP files"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:579
+#: includes/settings/class-alg-download-plugins-settings.php:700
 msgid "Automatically delete ZIP file from server after download."
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:590
+#: includes/settings/class-alg-download-plugins-settings.php:711
 msgid "Download Plugin Link"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:596
+#: includes/settings/class-alg-download-plugins-settings.php:717
 msgid "Use custom color"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:605
+#: includes/settings/class-alg-download-plugins-settings.php:726
 msgid "Custom color"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:615
+#: includes/settings/class-alg-download-plugins-settings.php:736
 msgid "Font weight"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:625
+#: includes/settings/class-alg-download-plugins-settings.php:746
 msgid "Text"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:637
+#: includes/settings/class-alg-download-plugins-settings.php:758
+msgid "Download With Settings"
+msgstr ""
+
+#: includes/settings/class-alg-download-plugins-settings.php:763
+msgid "Download a plugin together with its settings. Upload the ZIP on another site as usual, activate the plugin, and it is already set up. The other site does not need this plugin."
+msgstr ""
+
+#: includes/settings/class-alg-download-plugins-settings.php:765
+msgid "This is not 100% guaranteed to work with every plugin: some keep settings in their own database tables or in posts, which are not included. You see the list of settings before the download."
+msgstr ""
+
+#: includes/settings/class-alg-download-plugins-settings.php:769
+msgid "Show link"
+msgstr ""
+
+#: includes/settings/class-alg-download-plugins-settings.php:772
+msgid "Adds the \"Download with settings\" link to each plugin on the \"Plugins\" page."
+msgstr ""
+
+#: includes/settings/class-alg-download-plugins-settings.php:784
 msgid "Periodical Downloads - Plugins"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:643
-#: includes/settings/class-alg-download-plugins-settings.php:772
+#: includes/settings/class-alg-download-plugins-settings.php:790
+#: includes/settings/class-alg-download-plugins-settings.php:919
 msgid "Download frequency"
 msgstr ""
 
 #. Translators: %s: Option list.
-#: includes/settings/class-alg-download-plugins-settings.php:654
-#: includes/settings/class-alg-download-plugins-settings.php:721
-#: includes/settings/class-alg-download-plugins-settings.php:782
-#: includes/settings/class-alg-download-plugins-settings.php:844
+#: includes/settings/class-alg-download-plugins-settings.php:801
+#: includes/settings/class-alg-download-plugins-settings.php:868
+#: includes/settings/class-alg-download-plugins-settings.php:929
+#: includes/settings/class-alg-download-plugins-settings.php:991
+#, php-format
 msgid "Possible options: %s."
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:664
+#: includes/settings/class-alg-download-plugins-settings.php:811
 msgid "Please note that this won't include \"Must-Use\", \"Drop-in\" and \"Single File\" plugins."
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:671
-#: includes/settings/class-alg-download-plugins-settings.php:794
+#: includes/settings/class-alg-download-plugins-settings.php:818
+#: includes/settings/class-alg-download-plugins-settings.php:941
 msgid "Status"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:676
+#: includes/settings/class-alg-download-plugins-settings.php:823
 msgid "Active plugins"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:677
+#: includes/settings/class-alg-download-plugins-settings.php:824
 msgid "Inactive (disabled) plugins"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:681
+#: includes/settings/class-alg-download-plugins-settings.php:828
 msgid "Selects which plugins will be included in periodical downloads."
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:682
+#: includes/settings/class-alg-download-plugins-settings.php:829
 msgid "By default, all plugins are downloaded."
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:687
-#: includes/settings/class-alg-download-plugins-settings.php:810
+#: includes/settings/class-alg-download-plugins-settings.php:834
+#: includes/settings/class-alg-download-plugins-settings.php:957
 msgid "Downloads path"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:690
+#: includes/settings/class-alg-download-plugins-settings.php:837
 msgid "Path for periodical plugins downloads."
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:698
-#: includes/settings/class-alg-download-plugins-settings.php:821
+#: includes/settings/class-alg-download-plugins-settings.php:845
+#: includes/settings/class-alg-download-plugins-settings.php:968
 msgid "Append date & time"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:701
+#: includes/settings/class-alg-download-plugins-settings.php:848
 msgid "Appends download date & time to plugin ZIP filename."
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:709
-#: includes/settings/class-alg-download-plugins-settings.php:832
+#: includes/settings/class-alg-download-plugins-settings.php:856
+#: includes/settings/class-alg-download-plugins-settings.php:979
 msgid "Output file(s)"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:714
-#: includes/settings/class-alg-download-plugins-settings.php:725
+#: includes/settings/class-alg-download-plugins-settings.php:861
+#: includes/settings/class-alg-download-plugins-settings.php:872
 msgid "Each plugin's zip"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:715
-#: includes/settings/class-alg-download-plugins-settings.php:726
+#: includes/settings/class-alg-download-plugins-settings.php:862
+#: includes/settings/class-alg-download-plugins-settings.php:873
 msgid "All plugins in single zip"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:716
-#: includes/settings/class-alg-download-plugins-settings.php:727
+#: includes/settings/class-alg-download-plugins-settings.php:863
+#: includes/settings/class-alg-download-plugins-settings.php:874
 msgid "Each plugin's zip + All plugins in single zip"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:735
-#: includes/settings/class-alg-download-plugins-settings.php:858
+#: includes/settings/class-alg-download-plugins-settings.php:882
+#: includes/settings/class-alg-download-plugins-settings.php:1005
 msgid "Single ZIP file name"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:738
+#: includes/settings/class-alg-download-plugins-settings.php:885
 msgid "Sets the name of the single ZIP file when all plugins are downloaded in a single archive."
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:746
-#: includes/settings/class-alg-download-plugins-settings.php:869
+#: includes/settings/class-alg-download-plugins-settings.php:893
+#: includes/settings/class-alg-download-plugins-settings.php:1016
 msgid "Keep the last N archives"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:752
-#: includes/settings/class-alg-download-plugins-settings.php:875
+#: includes/settings/class-alg-download-plugins-settings.php:899
+#: includes/settings/class-alg-download-plugins-settings.php:1022
 msgid "Keeps only the last N archives in the downloads path. Set to -1 to keep all archives."
 msgstr ""
 
 #. Translators: %1$s: Option title; %2$s: Option value; %3$s: Option title.
-#: includes/settings/class-alg-download-plugins-settings.php:755
-#: includes/settings/class-alg-download-plugins-settings.php:878
+#: includes/settings/class-alg-download-plugins-settings.php:902
+#: includes/settings/class-alg-download-plugins-settings.php:1025
+#, php-format
 msgid "Only works when the %1$s option is set to %2$s and the %3$s option is enabled."
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:766
+#: includes/settings/class-alg-download-plugins-settings.php:913
 msgid "Periodical Downloads - Themes"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:799
+#: includes/settings/class-alg-download-plugins-settings.php:946
 msgid "Active themes"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:800
+#: includes/settings/class-alg-download-plugins-settings.php:947
 msgid "Inactive themes"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:804
+#: includes/settings/class-alg-download-plugins-settings.php:951
 msgid "Selects which themes will be included in periodical downloads."
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:805
+#: includes/settings/class-alg-download-plugins-settings.php:952
 msgid "By default, all themes are downloaded."
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:813
+#: includes/settings/class-alg-download-plugins-settings.php:960
 msgid "Path for periodical themes downloads."
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:824
+#: includes/settings/class-alg-download-plugins-settings.php:971
 msgid "Appends download date & time to theme ZIP filename."
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:837
-#: includes/settings/class-alg-download-plugins-settings.php:848
+#: includes/settings/class-alg-download-plugins-settings.php:984
+#: includes/settings/class-alg-download-plugins-settings.php:995
 msgid "Each theme's zip"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:838
-#: includes/settings/class-alg-download-plugins-settings.php:849
+#: includes/settings/class-alg-download-plugins-settings.php:985
+#: includes/settings/class-alg-download-plugins-settings.php:996
 msgid "All themes in single zip"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:839
-#: includes/settings/class-alg-download-plugins-settings.php:850
+#: includes/settings/class-alg-download-plugins-settings.php:986
+#: includes/settings/class-alg-download-plugins-settings.php:997
 msgid "Each theme's zip + All themes in single zip"
 msgstr ""
 
-#: includes/settings/class-alg-download-plugins-settings.php:861
+#: includes/settings/class-alg-download-plugins-settings.php:1008
 msgid "Sets the name of the single ZIP file when all themes are downloaded in a single archive."
 msgstr ""

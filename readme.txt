@@ -2,8 +2,8 @@
 Contributors: wpcodefactory, omardabbas, karzin, anbinder, kousikmukherjeeli
 Tags: download, download plugin, download theme, download plugin zip, download theme zip
 Requires at least: 4.5
-Tested up to: 7.1
-Stable tag: 2.1.2
+Tested up to: 7.2
+Stable tag: 3.0.0
 Requires PHP: 5.0.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -62,6 +62,26 @@ ___
 ## 🏆 Do More: PRO Version##
 
 If you want to go further, you can get the premium version of [Download Plugins and Themes in ZIP from Dashboard](https://wpfactory.com/item/download-plugins-and-themes-from-dashboard-wordpress-plugin//?utm_source=wporg&utm_medium=organic&utm_campaign=readme) plugin.
+
+### 🏆 Undo a Bad Update ###
+
+Save the old version of each plugin and theme before it is updated, and put it back in a click if the new version causes problems.
+
+### 🏆 Download a Plugin with Its Settings ###
+
+Get a plugin ZIP file that also brings the plugin's settings. Upload it on another site as usual, activate the plugin, and it is already set up. You see the list of settings first, and keys and passwords are left out unless you add them. This is not 100% guaranteed to work with every plugin: some keep settings in their own database tables or in posts, which are not included.
+
+### 🏆 Download Selected Plugins at Once ###
+
+Select the plugins you need on the Plugins page and download them together.
+
+### 🏆 Find Edited Files ###
+
+See which files of a plugin or theme were edited by hand, before an update overwrites them.
+
+### 🏆 WP-CLI Commands ###
+
+Create ZIP files, save versions, restore them and check for edited files from the command line.
 
 ### 🏆 Set Periodical Plugins and/or Themes Downloads ###
 
@@ -145,6 +165,29 @@ Once activated, access the plugin's settings by navigating to “WPFactory” an
 3. Settings.
 
 == Changelog ==
+
+= 3.0.0 - 24/12/2026 =
+* Fix - An old ZIP file was sent when the previous file in the temporary directory could not be replaced.
+* Fix - ZIP files were damaged when another plugin printed text first, or when the server compressed the response.
+* Fix - Plugins and themes that are symbolic links had wrong names in the ZIP file, and broke "Download all".
+* Fix - Backslashes were removed from the paths in the settings.
+* Fix - Wrong "you will need the Pro version" notice after bulk actions of other plugins.
+* Fix - Theme "Download ZIP" buttons were missing after scrolling and searching.
+* Fix - Errors while creating a ZIP file are now shown, with the file name, and no incomplete ZIP files are sent.
+* Dev - "Download ZIP" links added to the Network Admin (multisite).
+* Dev - Settings page: new header, a card for each section, switches instead of Yes/No lists, and a Save button that stays in view. All saved settings are kept.
+* Dev - Pro - Save before update: the old version of a plugin or theme is saved before each update, and can be restored in a click.
+* Dev - Pro - Download with settings: a plugin ZIP file that brings the plugin's settings to the other site. Not 100% guaranteed to work with every plugin.
+* Dev - Pro - Edited files check: compare a plugin or theme with its original or saved version.
+* Dev - Pro - WP-CLI commands added: `wp download-plugins zip`, `save`, `versions`, `restore` and `edited`.
+* Dev - Pro - New archive directories are private. For existing ones, a notice lets you make them private or keep them as they are.
+* Fix - Pro - Bulk download left out files when several plugins were selected, and failed with single file plugins.
+* Fix - Pro - Scheduled downloads were lost after the plugin was deactivated and activated again.
+* Fix - Pro - "Run now" reported success when nothing was saved.
+* Fix - Pro - Network activated plugins are now counted as active.
+* Dev - WPFactory Cross-Selling - Library updated (to v1.2.4).
+* Dev - Pro - WPFactory Key Manager - Library updated (to v1.1.2).
+* Tested up to: 7.2.
 
 = 2.1.2 - 03/12/2026 =
 * Dev - Renamed "Periodical Downloads" option titles and added missing option descriptions.
@@ -345,6 +388,9 @@ Once activated, access the plugin's settings by navigating to “WPFactory” an
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 3.0.0 =
+Fixes damaged and outdated ZIP files, and brings a cleaner settings page. All settings are kept.
 
 = 1.0.0 =
 This is the first release of the plugin.
