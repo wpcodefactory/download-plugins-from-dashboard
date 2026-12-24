@@ -54,7 +54,7 @@ if ( ! class_exists( 'Alg_Download_Plugins_Settings' ) ) :
 					'alg-download-plugins-admin',
 					alg_download_plugins()->plugin_url() . '/assets/css/alg-download-plugins-admin.css',
 					array(),
-					ALG_DOWNLOAD_PLUGINS_VERSION . '.' . filemtime( dirname( __DIR__, 2 ) . '/assets/css/alg-download-plugins-admin.css' ) // Caches must not serve an older file.
+					ALG_DOWNLOAD_PLUGINS_VERSION . '.' . filemtime( dirname( dirname( __DIR__ ) ) . '/assets/css/alg-download-plugins-admin.css' ) // Caches must not serve an older file.
 				);
 			}
 		}
