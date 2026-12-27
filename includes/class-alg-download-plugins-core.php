@@ -737,16 +737,29 @@ if ( ! class_exists( 'Alg_Download_Plugins_Core' ) ) :
 				);
 				return false;
 			}
-			$zip_library = get_option(
-				'alg_download_plugins_dashboard_zip_library',
-				( class_exists( 'ZipArchive' ) ? 'ziparchive' : 'pclzip' )
-			);
-			switch ( $zip_library ) {
+			switch ( $this->get_zip_library() ) {
 				case 'pclzip':
 					return $this->create_zip_pclzip( $args, $files );
 				default: // 'ziparchive':
 					return $this->create_zip_ziparchive( $args, $files );
 			}
+		}
+
+		/**
+		 * Get the ZIP library to use.
+		 *
+		 * The saved one can be missing, for example, after moving the site to another server.
+		 *
+		 * @version 3.0.1
+		 * @since   3.0.1
+		 *
+		 * @return string `ziparchive` or `pclzip`.
+		 */
+		public function get_zip_library() {
+			if ( ! class_exists( 'ZipArchive' ) ) {
+				return 'pclzip';
+			}
+			return ( 'pclzip' === get_option( 'alg_download_plugins_dashboard_zip_library', 'ziparchive' ) ? 'pclzip' : 'ziparchive' );
 		}
 
 		/**
