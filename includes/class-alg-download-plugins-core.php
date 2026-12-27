@@ -563,8 +563,7 @@ if ( ! class_exists( 'Alg_Download_Plugins_Core' ) ) :
 				return false;
 			}
 			$plugin_or_theme_name = basename( $plugin_or_theme_name );
-			$version_separator    = sanitize_text_field( apply_filters( 'alg_download_plugins_version_separator_char', '.' ) );
-			$version_separator    = strlen( $version_separator ) > 0 ? $version_separator[0] : $version_separator;
+			$version_separator    = $this->get_version_separator();
 			$zip_file_name        = $plugin_or_theme_name . ( '' != $version ? $version_separator : '' ) . $version . '.zip';
 			$zip_file_path        = $this->get_temp_dir() . '/' . $zip_file_name;
 			$plugin_or_theme_path = $plugin_or_theme_dir . '/' . $plugin_or_theme_name;
@@ -743,6 +742,19 @@ if ( ! class_exists( 'Alg_Download_Plugins_Core' ) ) :
 				default: // 'ziparchive':
 					return $this->create_zip_ziparchive( $args, $files );
 			}
+		}
+
+		/**
+		 * Get the character between the name and the version in ZIP file names.
+		 *
+		 * @version 3.0.1
+		 * @since   3.0.1
+		 *
+		 * @return string
+		 */
+		public function get_version_separator() {
+			$version_separator = sanitize_text_field( apply_filters( 'alg_download_plugins_version_separator_char', '.' ) );
+			return ( strlen( $version_separator ) > 0 ? $version_separator[0] : $version_separator );
 		}
 
 		/**
