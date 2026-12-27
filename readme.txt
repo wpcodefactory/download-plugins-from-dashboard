@@ -3,7 +3,7 @@ Contributors: wpcodefactory, omardabbas, karzin, anbinder, kousikmukherjeeli
 Tags: download, download plugin, download theme, download plugin zip, download theme zip
 Requires at least: 4.5
 Tested up to: 7.2
-Stable tag: 3.0.0
+Stable tag: 3.0.1
 Requires PHP: 5.0.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -165,6 +165,13 @@ Once activated, access the plugin's settings by navigating to “WPFactory” an
 3. Settings.
 
 == Changelog ==
+
+= 3.0.1 - 28/12/2026 =
+* Fix - Downloads stopped with a fatal error when "ZipArchive" was saved in the settings, but the server does not have it. "PclZip" is used then.
+* Fix - Pro - "Download with settings" could include license keys without asking. They are now hidden, and only included if you choose so.
+* Fix - Pro - Scheduled downloads now use the "Version separator character" setting.
+* Fix - Pro - Empty text settings (link text, downloads path, single ZIP file name) now use the default value that the settings page shows.
+* Dev - Pro - WPFactory Key Manager - Library updated (to v1.1.3).
 
 = 3.0.0 - 24/12/2026 =
 * Fix - An old ZIP file was sent when the previous file in the temporary directory could not be replaced.
@@ -388,6 +395,9 @@ Once activated, access the plugin's settings by navigating to “WPFactory” an
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 3.0.1 =
+Fixes a fatal error on servers without ZipArchive. In Pro, license keys are no longer included in "Download with settings" unless you choose so.
 
 = 3.0.0 =
 Fixes damaged and outdated ZIP files, and brings a cleaner settings page. All settings are kept.

@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: Download Plugins and Themes in ZIP from Dashboard 3.0.0\n"
+"Project-Id-Version: Download Plugins and Themes in ZIP from Dashboard 3.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/download-plugins-dashboard\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-24T11:40:56+00:00\n"
+"POT-Creation-Date: 2026-12-27T21:06:05+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: download-plugins-dashboard\n"
@@ -43,7 +43,7 @@ msgstr ""
 #: includes/class-alg-download-plugins-core.php:114
 #: includes/class-alg-download-plugins-core.php:146
 #: includes/class-alg-download-plugins-core.php:178
-#: includes/class-alg-download-plugins-core.php:885
+#: includes/class-alg-download-plugins-core.php:910
 #: includes/settings/class-alg-download-plugins-settings.php:749
 msgid "Download ZIP"
 msgstr ""
@@ -75,40 +75,40 @@ msgid "Something went wrong..."
 msgstr ""
 
 #. Translators: %s: File path.
-#: includes/class-alg-download-plugins-core.php:735
+#: includes/class-alg-download-plugins-core.php:734
 #, php-format
 msgid "The old ZIP file can not be replaced: %s"
 msgstr ""
 
 #. Translators: %1$s: "ZipArchive", %2$s: Error code.
-#: includes/class-alg-download-plugins-core.php:768
+#: includes/class-alg-download-plugins-core.php:793
 #, php-format
 msgid "%1$s can not open a new zip archive (error code %2$s)."
 msgstr ""
 
 #. Translators: %s: File path.
-#: includes/class-alg-download-plugins-core.php:787
+#: includes/class-alg-download-plugins-core.php:812
 #, php-format
 msgid "This file can not be read: %s"
 msgstr ""
 
 #. Translators: %s: File path.
-#: includes/class-alg-download-plugins-core.php:798
+#: includes/class-alg-download-plugins-core.php:823
 #, php-format
 msgid "The ZIP file can not be saved to %s. Please check the free disk space, and that the directory is writable."
 msgstr ""
 
-#: includes/class-alg-download-plugins-core.php:872
+#: includes/class-alg-download-plugins-core.php:897
 msgid "Unexpected error"
 msgstr ""
 
 #. Translators: %s: Plugin link.
-#: includes/class-alg-download-plugins-core.php:944
+#: includes/class-alg-download-plugins-core.php:969
 #, php-format
 msgid "To use the Bulk Download ZIP, you will need the %s."
 msgstr ""
 
-#: includes/class-alg-download-plugins-core.php:946
+#: includes/class-alg-download-plugins-core.php:971
 msgid "Pro version"
 msgstr ""
 
